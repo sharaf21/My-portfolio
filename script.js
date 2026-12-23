@@ -135,7 +135,119 @@
                 }
             }
 
-            function drawBg() {
+            // Floating technology logos (files in images/tech/)
+            const LOGO_CONFIG = {
+                files: ['azure', 'windows', 'gmail', 'cisco', 'vscode', 'power-apps', 'fortinet', 'wireshark', 'github.svg', 'cloud', 'power-automate'],
+                
+                opacity: 0.55,
+                size: 30, mobileSize: 20,
+                speed: 1, maxTilt: 12, parallax: 6
+            };
+            const logoSprites = [];
+            let logoItems = [];
+            const logoMouse = { x: 0, y: 0, tx: 0, ty: 0 };
+
+            LOGO_CONFIG.files.forEach((name, order) => {
+                const img = new Image();
+                img.onload = () => {
+                    const size = 192, pad = 36, depth = 5;
+                    const k = size / Math.max(img.naturalWidth, img.naturalHeight);
+                    const w = img.naturalWidth * k, h = img.naturalHeight * k;
+                    const x = pad + (size - w) / 2, y = pad + (size - h) / 2;
+
+                    // darker copy of the logo, stacked to form the 3D side
+                    const side = document.createElement('canvas');
+                    side.width = side.height = size + pad * 2;
+                    const s = side.getContext('2d');
+                    s.drawImage(img, x, y, w, h);
+                    s.globalCompositeOperation = 'source-atop';
+                    s.fillStyle = 'rgba(0, 10, 30, 0.55)';
+                    s.fillRect(0, 0, side.width, side.height);
+
+                    const sprite = document.createElement('canvas');
+                    sprite.width = sprite.height = size + pad * 2;
+                    const c = sprite.getContext('2d');
+                    // black logos get a white glow so they show on the dark theme
+                    const dark = name === 'fortinet';
+                    c.shadowColor = dark ? '#ffffff' : 'transparent';
+                    c.shadowBlur = dark ? 12 : 0;
+                    c.drawImage(side, depth, depth);
+                    c.shadowBlur = 0;
+                    for (let d = depth - 1; d > 0; d--) c.drawImage(side, d, d);
+                    if (dark) { c.shadowColor = '#ffffff'; c.shadowBlur = 8; }
+                    c.drawImage(img, x, y, w, h);
+                    sprite.boost = Math.min(1.7, Math.max(1, Math.sqrt(w / h)));
+                    logoSprites[order] = sprite;
+                    if (reducedMotion) drawBg();
+                };
+                img.src = `images/tech/${name.includes('.') ? name : name + '.png'}`;
+            });
+
+            function initLogos() {
+                const total = LOGO_CONFIG.files.length;
+                logoItems = Array.from({ length: total }, (_, i) => ({
+                    // spread start points; each logo has its own direction and pace
+                    x: ((i * 4) % total + 0.5) / total * 2,
+                    y: ((i * 7) % total + 0.5) / total * 2,
+                    vx: (i % 2 ? -1 : 1) * (0.018 + (i % 4) * 0.004),
+                    vy: (i % 3 ? 1 : -1) * (0.015 + (i % 5) * 0.004),
+                    phase: i * 1.7,
+                    index: i
+                }));
+            }
+
+            // 0..1 back and forth, so logos bounce off the screen edges
+            function bounce(v) {
+                const m = ((v % 2) + 2) % 2;
+                return m > 1 ? 2 - m : m;
+            }
+
+            function drawLogos(now) {
+                const cfg = LOGO_CONFIG;
+                const mobile = bgW < 768;
+                const base = mobile ? cfg.mobileSize : cfg.size;
+                const t = reducedMotion ? 0 : now * 0.001 * cfg.speed;
+                logoMouse.x += (logoMouse.tx - logoMouse.x) * 0.04;
+                logoMouse.y += (logoMouse.ty - logoMouse.y) * 0.04;
+                logoItems.forEach(item => {
+                    const sprite = logoSprites[item.index];
+                    if (!sprite) return;
+                    const pace = t + item.phase;
+                    // wide wordmarks get extra width so they stay readable
+                    const size = base * sprite.boost * (264 / 192);
+                    const half = base * sprite.boost / 2 + 4;
+                    const x = half + bounce(item.x + t * item.vx) * (bgW - half * 2) + logoMouse.x * cfg.parallax;
+                    const y = half + bounce(item.y + t * item.vy) * (bgH - half * 2) + logoMouse.y * cfg.parallax;
+                    const tilt = Math.sin(pace * 1.3) * cfg.maxTilt * Math.PI / 180;
+                    bgCtx.save();
+                    bgCtx.globalAlpha = cfg.opacity;
+                    bgCtx.translate(x, y);
+                    bgCtx.scale(Math.cos(tilt), 1);
+                    bgCtx.drawImage(sprite, -size / 2, -size / 2, size, size);
+                    bgCtx.restore();
+                });
+            }
+
+            window.addEventListener('pointermove', (e) => {
+                if (reducedMotion || e.pointerType !== 'mouse' || window.innerWidth < 768) return;
+                logoMouse.tx = (e.clientX / window.innerWidth) * 2 - 1;
+                logoMouse.ty = (e.clientY / window.innerHeight) * 2 - 1;
+            });
+
+            // Background has its own loop, independent of the globe
+            let bgFrame = 0;
+            function bgLoop(now) {
+                drawBg(now);
+                bgFrame = requestAnimationFrame(bgLoop);
+            }
+            function startBg() {
+                cancelAnimationFrame(bgFrame);
+                if (reducedMotion) drawBg();
+                else if (!document.hidden) bgFrame = requestAnimationFrame(bgLoop);
+            }
+            document.addEventListener('visibilitychange', startBg);
+
+            function drawBg(now = performance.now()) {
                 if (!bgCtx) return;
                 bgCtx.clearRect(0, 0, bgW, bgH);
                 if (bgGrad) {
@@ -173,6 +285,8 @@
                         if (n.y < 0 || n.y > bgH) n.vy *= -1;
                     }
                 }
+
+                drawLogos(now);
             }
 
             // =========================================================
@@ -634,7 +748,6 @@
             let lastSpawn = 0;
             let lastKpiUpdate = 0;
             function tick(now = 0) {
-                drawBg();
                 if (!mapPaused) {
                     if (!isDragging) {
                         rotY += 0.0042;
@@ -783,11 +896,15 @@
 
             window.addEventListener('resize', () => {
                 initBg();
+                initLogos();
+                startBg();
                 initAttackMap();
                 if (mapPaused) tick(performance.now());
             });
 
             initBg();
+            initLogos();
+            startBg();
             initAttackMap();
             tick(performance.now());
         })();

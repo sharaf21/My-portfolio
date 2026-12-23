@@ -1902,3 +1902,15 @@
         height: 100% !important;
     }
 }
+
+/* Experience bullets: smaller and tighter */
+#experience .timeline-content ul { font-size: 0.82rem; line-height: 1.55; gap: 0.25rem; }
+#experience .timeline-content li::marker { font-size: 0.75em; color: var(--accent); }
+
+/* Timeline dots: small and centred on the line */
+.timeline-item::before { box-sizing: border-box; width: 8px; height: 8px; left: -25px; top: 29px; }
+.timeline-item.is-active::before, .timeline-item.current::before { transform: none; box-shadow: 0 0 8px rgba(56, 189, 248, 0.85); }
+@media (max-width: 560px) { .timeline-item::before { width: 7px; height: 7px; left: -20.5px; } }
+
+/* CV download: comfortable tap target on phones */
+@media (max-width: 860px) { .site-header .nav-cta, .hero-actions .btn-cv { min-height: 40px; touch-action: manipulation; } }
