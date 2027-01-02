@@ -6,9 +6,9 @@
     <meta name="theme-color" content="#060b16">
     <meta name="description" content="Sharaf Ahamed — Network Engineer, Infrastructure Analyst & Microsoft Certified Specialist based in Sri Lanka.">
     <title>Sharaf Ahamed — Network Engineer &amp; Infrastructure Analyst</title>
-    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png?v=2">
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16.png?v=2">
+    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png?v=2">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -60,24 +60,23 @@
     <canvas id="bg-canvas" aria-hidden="true"></canvas>
 
     <header class="site-header">
-       <a class="brand" href="#home" aria-label="Sharaf Ahamed home">
+       <a class="brand" href="index.html" aria-label="Sharaf Ahamed home">
     <img src="images/my profile.jpeg"
          alt="Sharaf Ahamed portrait"
          class="brand-avatar"
          onerror="this.style.display='none';">
     <span>SHARAF <b>AHAMED</b></span>
 </a>
-        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mainNav">☰</button>
         <nav class="main-nav" id="mainNav">
-            <a href="#home">Live NOC</a>
-            <a href="#certifications">Certifications</a>
-            <a href="#skills">Skills</a>
-            <a href="#projects">Projects</a>
-            <a href="#experience">Experience</a>
-            <a href="#education">Education</a>
-            <a href="#contact">Contact</a>
+            <a href="index.html" class="active" aria-current="page">Live NOC</a>
+            <a href="certifications.html">Certifications</a>
+            <a href="skills.html">Skills</a>
+            <a href="projects.html">Projects</a>
+            <a href="experience.html">Experience</a>
+            <a href="education.html">Education</a>
+            <a href="contact.html">Contact</a>
         </nav>
-        <a class="nav-cta" href="images/Sharaf-Ahamed-CV.pdf" type="application/pdf" download="Sharaf-Ahamed-CV.pdf" aria-label="Download Sharaf Ahamed CV">Download CV <span>↓</span></a>
     </header>
 
     <main>
@@ -119,8 +118,8 @@
                     <div>
                         <div class="hero-actions">
                             <a class="btn btn-ghost btn-cv" href="images/Sharaf-Ahamed-CV.pdf" download="Sharaf-Ahamed-CV.pdf" type="application/pdf">Download CV <span>↓</span></a>
-                            <a class="btn btn-primary" href="#projects">Explore Deployments <span>↗</span></a>
-                            <a class="btn btn-ghost" href="#contact"> &gt;_ ping me</a>
+                            <a class="btn btn-primary" href="projects.html">Explore Deployments <span>↗</span></a>
+                            <a class="btn btn-ghost" href="contact.html"> &gt;_ ping me</a>
                             
                         </div>
                         <button class="copy-email mono" id="copyEmail" type="button">
@@ -170,359 +169,18 @@
                 </div>
             </div>
         </section>
-
-        <section class="section" id="certifications">
-            <div class="section-head">
-                <div>
-                    <p class="eyebrow mono">MICROSOFT CREDENTIALS</p>
-                    <h2>Microsoft <span>Certifications</span></h2>
-                </div>
-                <p class="section-note">Validated Microsoft certifications across Azure administration, cloud networking, and Power Platform.</p>
-            </div>
-            <div class="cert-grid">
-                <article class="cert-card">
-                    <div class="cert-top"><span class="cert-code-pill">AZ-104</span><span class="mono" style="font-size:0.7rem;">AZURE</span></div>
-                    <h3>Microsoft Certified: Azure Administrator Associate</h3>
-                    <ul class="cert-points"></ul>
-                    <div class="cert-bottom"><span>ADMINISTRATION</span><span>✓</span></div>
-                </article>
-
-                <article class="cert-card">
-                    <div class="cert-top"><span class="cert-code-pill">AZ-700</span><span class="mono" style="font-size:0.7rem;">NETWORKING</span></div>
-                    <h3>Microsoft Certified: Azure Network Engineer Associate</h3>
-                    <ul class="cert-points"></ul>
-                    <div class="cert-bottom"><span>CLOUD NETWORKS</span><span>✓</span></div>
-                </article>
-
-                <article class="cert-card">
-                    <div class="cert-top"><span class="cert-code-pill">PL-900</span><span class="mono" style="font-size:0.7rem;">POWER PLATFORM</span></div>
-                    <h3>Microsoft Certified: Power Platform Fundamentals</h3>
-                    <ul class="cert-points"></ul>
-                    <div class="cert-bottom"><span>FUNDAMENTALS</span><span>✓</span></div>
-                </article>
-
-                <article class="cert-card">
-                    <div class="cert-top"><span class="cert-code-pill">PL-400</span><span class="mono" style="font-size:0.7rem;">DEVELOPER</span></div>
-                    <h3>Microsoft Certified: Power Platform Developer</h3>
-                    <ul class="cert-points"></ul>
-                    <div class="cert-bottom"><span>DEVELOPMENT</span><span>✓</span></div>
-                </article>
-            </div>
-        </section>
-
-        <section class="section" id="skills">
-            <div class="section-head">
-                <div>
-                    <p class="eyebrow mono">CAPABILITIES</p>
-                    <h2>Technical Skills &amp; <span>Core Competencies</span></h2>
-                </div>
-                <p class="section-note">Core technical competencies drawn from infrastructure operations, networking, security, and systems support.</p>
-            </div>
-            <div class="skills-grid">
-                <article class="skill-card">
-                    <div class="skill-head"><span class="skill-symbol"></span><span class="mono skill-index"></span></div>
-                    <h3>Windows Server &amp; Virtualization</h3>
-                    <p>Administering Windows Server environments, directory services, core IP services, and virtual machines.</p>
-                    <div class="tags">
-                        <span>Windows Server Infrastructure</span>
-                        <span>Active Directory Services</span>
-                        <span>DNS &amp; DHCP Services</span>
-                        <span>Hyper-V Virtualization</span>
-                    </div>
-                </article>
-
-                <article class="skill-card">
-                    <div class="skill-head"><span class="skill-symbol"></span><span class="mono skill-index"></span></div>
-                    <h3>Computer Network &amp; Support</h3>
-                    <p>Keeping networks connected, resolving technical issues quickly, and tracking hardware assets across teams.</p>
-                    <div class="tags">
-                        <span>Computer Network &amp; Troubleshooting</span>
-                        <span>Remote Troubleshooting &amp; Support</span>
-                        <span>Help Desk &amp; User Support</span>
-                        <span>IT Asset Management</span>
-                    </div>
-                </article>
-
-                <article class="skill-card">
-                    <div class="skill-head"><span class="skill-symbol"></span><span class="mono skill-index"></span></div>
-                    <h3>System Security &amp; Monitoring</h3>
-                    <p>Monitoring system health and supporting IP surveillance, access control, and vehicle tracking deployments.</p>
-                    <div class="tags">
-                        <span>Surveillance &amp; Monitoring Systems</span>
-                        <span>Biometric Systems</span>
-                        <span>GPS Tracking</span>
-                    </div>
-                </article>
-
-                <article class="skill-card">
-                    <div class="skill-head"><span class="skill-symbol"></span><span class="mono skill-index"></span></div>
-                    <h3>Power Platform</h3>
-                    <p>Building low-code apps and automated workflows while supporting enterprise business systems.</p>
-                    <div class="tags">
-                        <span>Power Apps (Canvas)</span>
-                        <span>Power Automate</span>
-                    </div>
-                </article>
-            </div>
-        </section>
-
-        <section class="section" id="projects">
-            <div class="section-head">
-                <div>
-                    <p class="eyebrow mono">DEPLOYMENTS</p>
-                    <h2>Featured <span>Projects</span></h2>
-                </div>
-                <p class="section-note">Selected network deployments, infrastructure projects and technical implementations.</p>
-            </div>
-
-            <div class="filter-bar" role="group" aria-label="Filter projects">
-                <button class="filter-btn active" type="button" data-filter="all">All</button>
-                <button class="filter-btn" type="button" data-filter="networking">Networking</button>
-                <button class="filter-btn" type="button" data-filter="monitoring">Monitoring</button>
-                <button class="filter-btn" type="button" data-filter="security">Security &amp; IoT</button>
-                <button class="filter-btn" type="button" data-filter="enterprise">Enterprise Systems</button>
-            </div>
-
-            <div class="projects-grid" id="projectsGrid">
-                <article class="project-card" data-gallery-key="college-it-lab" data-project-title="College IT Lab Full Network Infrastructure" role="button" tabindex="0" data-category="networking">
-                    
-                    <div class="project-thumb-strip"><img src="images/Collage%20network/Collage%20cabling%20%26%20rack%20management/1751699766416.jpg" alt="College IT Lab Full Network Infrastructure preview" loading="lazy"><span class="project-photo-count">10 PHOTOS</span></div>
-                    <div class="project-info">
-                        <div class="project-meta mono"><span>NETWORKING</span></div>
-                        <h3>College IT Lab Full Network Infrastructure</h3>
-                        <p>End-to-end deployment covering enterprise switch configuration, structured cabling, IP subnet planning, internet gateway setup, and Windows Server with Active Directory (AD DS) for centralized user management.</p>
-                        <div class="project-stack"><span>Networking</span><span>Active Directory</span><span>Windows Server</span></div>
-                                            <div class="project-view-bar"><span>OPEN GALLERY (10 PHOTOS)</span><span>↗</span></div>
-                    </div>
-                </article>
-
-                <article class="project-card" data-gallery-key="wireless-sdn" data-project-title="Enterprise Wireless SDN Deployment" role="button" tabindex="0" data-category="networking">
-                    
-                    <div class="project-thumb-strip"><img src="images/embedded/3d7c02044a.jpg" alt="Enterprise Wireless SDN Deployment preview" loading="lazy"><span class="project-photo-count">6 PHOTOS</span></div>
-                    <div class="project-info">
-                        <div class="project-meta mono"><span>NETWORKING</span></div>
-                        <h3>Enterprise Wi-Fi Deployment</h3>
-                        <p>Deployed and centrally managed high-density wireless networks using the TP-Link Omada OC300 hardware controller.</p>
-                        <div class="project-stack"><span>TP-Link Omada</span><span>Cloud</span><span>Wi-Fi</span></div>
-                                            <div class="project-view-bar"><span>OPEN GALLERY (6 PHOTOS)</span><span>↗</span></div>
-                    </div>
-                </article>
-
-                <article class="project-card" data-gallery-key="zabbix-monitoring" data-project-title="Zabbix Network &amp; Server Monitoring Platform" role="button" tabindex="0" data-category="monitoring">
-                    
-                    <div class="project-thumb-strip"><img src="images/embedded/64ca199fc3.jpg" alt="Zabbix Network &amp; Server Monitoring Platform preview" loading="lazy"><span class="project-photo-count">7 PHOTOS</span></div>
-                    <div class="project-info">
-                        <div class="project-meta mono"><span>MONITORING</span></div>
-                        <h3>Zabbix Network &amp; Server Monitoring</h3>
-                        <p>Configured real-time server health and network performance metrics with automated alerting through Zabbix.</p>
-                        <div class="project-stack"><span>Network Monitoring</span><span>Alerts</span><span>Utilization</span></div>
-                                            <div class="project-view-bar"><span>OPEN GALLERY (7 PHOTOS)</span><span>↗</span></div>
-                    </div>
-                </article>
-
-                <article class="project-card" data-gallery-key="hikvision-anpr" data-project-title="IP Surveillance (CCTV) Deployment" role="button" tabindex="0" data-category="security">
-                    
-                    <div class="project-thumb-strip"><img src="images/embedded/48266cd1a1.jpg" alt="Hikvision IP Surveillance &amp; ANPR Access Control preview" loading="lazy"><span class="project-photo-count">5 PHOTOS</span></div>
-                    <div class="project-info">
-                        <div class="project-meta mono"><span>SECURITY &amp; IoT</span></div>
-                        <h3>IP Surveillance (CCTV) Deployment</h3>
-                        <p>Implemented multi-camera IP surveillance with NVR configuration, remote viewing, and ANPR for automated vehicle entry and exit logging.</p>
-                        <div class="project-stack"><span>Dahua</span><span>NVR setup</span><span>ANPR</span></div>
-                                            <div class="project-view-bar"><span>OPEN GALLERY (5 PHOTOS)</span><span>↗</span></div>
-                    </div>
-                </article>
-
-                <article class="project-card" data-gallery-key="zkteco-biometric" data-project-title="ZKTeco M3 Biometric HR Integration" role="button" tabindex="0" data-category="enterprise">
-                    
-                    <div class="project-info">
-                        <div class="project-meta mono"><span>ENTERPRISE SYSTEMS</span></div>
-                        <h3>ZKTeco M3 Biometric HR Integration</h3>
-                        <p>Installed and networked biometric attendance terminals, integrated seamlessly with HR software for workforce attendance management.</p>
-                        <div class="project-stack"><span>ZKTeco M3</span><span>HRIS</span><span>Biometrics</span></div>
-                                            <div class="project-view-bar"><span>NO PHOTOS UPLOADED YET</span><span>↗</span></div>
-                    </div>
-                </article>
-
-                <article class="project-card" data-gallery-key="restaurant-pos" data-project-title="Restaurant POS &amp; Printer Network Setup" role="button" tabindex="0" data-category="networking">
-                    
-                    <div class="project-thumb-strip"><img src="images/embedded/bf228b7ad1.jpg" alt="Restaurant POS &amp; Printer Network Setup preview" loading="lazy"><span class="project-photo-count">7 PHOTOS</span></div>
-                    <div class="project-info">
-                        <div class="project-meta mono"><span>NETWORKING</span></div>
-                        <h3>Restaurant POS &amp; Printer Network Setup</h3>
-                        <p>Completed a restaurant network deployment covering POS connectivity, printer networking, Gigabit cabling and switching, and structured rack cable management.</p>
-                        <div class="project-stack"><span>Gigabit Ethernet</span><span>POS Network</span><span>Rack Management</span></div>
-                                            <div class="project-view-bar"><span>OPEN GALLERY (7 PHOTOS)</span><span>↗</span></div>
-                    </div>
-                </article>
-            </div>
-            <p class="empty-state" id="emptyState" hidden>No projects in this category yet.</p>
-        </section>
-
-        <section class="section" id="experience">
-            <div class="section-head">
-                <div>
-                    <p class="eyebrow mono">CAREER PATH</p>
-                    <h2>Work <span>Experience</span></h2>
-                </div>
-                <p class="section-note">A hands-on journey through infrastructure analysis, enterprise IT, and network engineering.</p>
-            </div>
-            <div class="timeline">
-                <article class="timeline-item current">
-                    <div class="timeline-date mono">MAR 2026 — PRESENT <span class="current-label">CURRENT</span></div>
-                    <div class="timeline-content">
-                        <div class="role-top">
-                            <div>
-                                <h3>Infrastructure Analyst</h3>
-                                <p class="company">HCLTech <span>·</span> Sri Lanka</p>
-                            </div>
-                            <span class="role-icon"></span>
-                        </div>
-                        <ul>
-                            <li>Built and maintained Canvas apps with Power Fx, fixing formula and connection issues.</li>
-                            <li>Automated approvals, notifications and routine tasks with cloud flows.</li>
-                            <li>Synced SharePoint, Outlook, Teams and Excel data; supported Dev and Test rollouts.</li>
-                        </ul>
-                        <div class="role-tags"><span>Power Apps</span><span>Power Fx</span><span>Power Automate</span><span>Microsoft 365</span><span>Dev / Test</span></div>
-                    </div>
-                </article>
-
-                <article class="timeline-item">
-                    <div class="timeline-date mono">JUL 2023 — MAR 2026</div>
-                    <div class="timeline-content">
-                        <div class="role-top">
-                            <div>
-                                <h3>IT Support Assistant</h3>
-                                <p class="company">Sapumal Industries Pvt Ltd <span>·</span> Mawanella, Sri Lanka</p>
-                            </div>
-                            <span class="role-icon"></span>
-                        </div>
-                        <ul>
-                            <li>Administered Windows Server environments (Active Directory, Group Policy, DHCP, DNS).</li>
-                            <li>Maintained LAN, Wi-Fi and internet connectivity with minimal downtime.</li>
-                            <li>Supported ERP and SFA migrations, HRIS implementation and user training.</li>
-                            <li>Managed procurement, backups, security audits, CCTV/NVR and biometric devices.</li>
-                        </ul>
-                        <div class="role-tags"><span>Windows Server</span><span>Networking</span><span>ERP / HRIS</span></div>
-                    </div>
-                </article>
-
-                <article class="timeline-item">
-                    <div class="timeline-date mono">SEP 2022 — JUL 2023</div>
-                    <div class="timeline-content">
-                        <div class="role-top">
-                            <div>
-                                <h3>Computer Hardware Technician</h3>
-                                <p class="company">PC Zone Technologies <span>·</span> Mawanella</p>
-                            </div>
-                            <span class="role-icon"></span>
-                        </div>
-                        <ul>
-                            <li>Repaired and configured desktops, laptops, network hardware and peripherals.</li>
-                            <li>Performed preventive maintenance, hardware upgrades and system integration.</li>
-                        </ul>
-                        <div class="role-tags"><span>Hardware</span><span>IT Support</span><span>Troubleshooting</span></div>
-                    </div>
-                </article>
-            </div>
-        </section>
-
-        <section class="section" id="education">
-            <div class="section-head">
-                <div>
-                    <p class="eyebrow mono">FOUNDATION</p>
-                    <h2>Academic <span>Education</span></h2>
-                </div>
-                <p class="section-note">Academic foundation in computer networking, network engineering and infrastructure.</p>
-            </div>
-            <div class="education-layout">
-                <div class="education-list">
-                    <article class="education-item">
-                        <span class="edu-year mono">2024 — 2025</span>
-                        <div>
-                            <h3>BEng (Hons) Computer Networking and Cloud Security (Top-Up)</h3>
-                            <p>London Metropolitan University, UK</p>
-                        </div>
-                    </article>
-                    <article class="education-item">
-                        <span class="edu-year mono">2022 — 2024</span>
-                        <div>
-                            <h3>BTEC Higher National Diploma (HND) in Computing — Network Engineering</h3>
-                            <p>Pearson, UK</p>
-                        </div>
-                    </article>
-                    <article class="education-item">
-                        <span class="edu-year mono">2022</span>
-                        <div>
-                            <h3>Certificate Course in English</h3>
-                            <p>NCI Tutorial College, Kandy</p>
-                        </div>
-                    </article>
-                    <article class="education-item">
-                        <span class="edu-year mono">2021 / 2018</span>
-                        <div>
-                            <h3>GCE Advanced Level &amp; Ordinary Level</h3>
-                            <p>Baduriya National College, Mawanella, Sri Lanka</p>
-                        </div>
-                    </article>
-                </div>
-
-            </div>
-        </section>
-
-        <section class="contact-section" id="contact">
-            <div class="contact-inner">
-                <div class="contact-copy">
-                    <p class="eyebrow mono">ESTABLISH CONNECTION</p>
-                    <h2>Let's build<br><span>something reliable.</span></h2>
-                    <p>Have a network deployment, infrastructure support or troubleshooting requirement? Let's connect.</p>
-                    <div class="contact-details">
-                        <a href="mailto:shafahd1911@gmail.com" class="contact-detail">
-                            <span class="detail-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                            <span><small>EMAIL</small><b>shafahd1911@gmail.com</b></span>
-                            <span class="detail-arrow">↗</span>
-                        </a>
-                        <a href="tel:+94760722022" class="contact-detail">
-                            <span class="detail-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.2 3.8 10 3l2 4.7-2.1 1.8a15.2 15.2 0 0 0 4.6 4.6l1.8-2.1 4.7 2-.8 2.8a3 3 0 0 1-3.3 2.2A16.8 16.8 0 0 1 5 7.1a3 3 0 0 1 2.2-3.3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                            <span><small>PHONE</small><b>+94 76 072 2022</b></span>
-                            <span class="detail-arrow">↗</span>
-                        </a>
-                        <div class="contact-detail">
-                            <span class="detail-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10.2c0 5.2-8 11-8 11s-8-5.8-8-11a8 8 0 1 1 16 0Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span>
-                            <span><small>LOCATION</small><b>Mawanella, Sri Lanka</b></span>
-                        </div>
-                    </div>
-                </div>
-
-                <form class="contact-form" id="contactForm" novalidate>
-                    <div class="form-heading">
-                        <span class="mono">SEND A MESSAGE</span>
-                        <i><b>●</b> DIRECT MAILTO</i>
-                    </div>
-                    <label for="name">Name</label>
-                    <input id="name" name="name" autocomplete="name" placeholder="Your name" required minlength="2">
-                    <label for="email">Email</label>
-                    <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
-                    <label for="subject">Subject</label>
-                    <input id="subject" name="subject" placeholder="What would you like to discuss?" required>
-                    <label for="message">Message</label>
-                    <textarea id="message" name="message" rows="4" placeholder="Tell me a little about your project..." required minlength="10"></textarea>
-                    <button class="btn btn-primary submit-btn" type="submit">Prepare Message <span>↗</span></button>
-                    <p class="form-hint">Your email app will open with the message ready to send.</p>
-                </form>
-            </div>
-        </section>
     </main>
 
     <footer class="site-footer">
         <nav class="footer-quick-links" aria-label="Quick links">
             <span class="quick-links-title">Quick Links</span>
-            <a href="#home">Home</a>
-            <a href="#certifications">Certifications</a>
-            <a href="#skills">Skills</a>
-            <a href="#projects">Projects</a>
-            <a href="#experience">Experience</a>
-            <a href="#education">Education</a>
-            <a href="#contact">Contact</a>
+            <a href="index.html">Home</a>
+            <a href="certifications.html">Certifications</a>
+            <a href="skills.html">Skills</a>
+            <a href="projects.html">Projects</a>
+            <a href="experience.html">Experience</a>
+            <a href="education.html">Education</a>
+            <a href="contact.html">Contact</a>
         </nav>
         <div class="footer-social" aria-label="Social media">
             <a class="social-link" href="mailto:shafahd1911@gmail.com" aria-label="Email via Gmail" title="Gmail"><svg viewBox="52 42 88 66" aria-hidden="true" focusable="false"><path fill="#4285f4" d="M58 108h14V74L52 59v43c0 3.32 2.69 6 6 6"/><path fill="#34a853" d="M120 108h14c3.32 0 6-2.69 6-6V59l-20 15"/><path fill="#fbbc04" d="M120 48v26l20-15v-8c0-7.42-8.47-11.65-14.4-7.2"/><path fill="#ea4335" d="M72 74V48l24 18 24-18v26L96 92"/><path fill="#c5221f" d="M52 51v8l20 15V48l-5.6-4.2c-5.94-4.45-14.4-.22-14.4 7.2"/></svg></a>

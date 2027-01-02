@@ -21,16 +21,18 @@
             const menuToggle = document.getElementById('menuToggle');
             const mainNav = document.getElementById('mainNav');
             if (menuToggle && mainNav) {
-                menuToggle.addEventListener('click', () => {
-                    const open = mainNav.classList.toggle('open');
+                const setMenu = (open) => {
+                    mainNav.classList.toggle('open', open);
                     menuToggle.setAttribute('aria-expanded', String(open));
+                    menuToggle.textContent = open ? '✕' : '☰';
+                };
+                menuToggle.addEventListener('click', () => setMenu(!mainNav.classList.contains('open')));
+                mainNav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setMenu(false)));
+                document.addEventListener('click', (e) => {
+                    if (!mainNav.contains(e.target) && !menuToggle.contains(e.target)) setMenu(false);
                 });
-                mainNav.querySelectorAll('a').forEach((link) => {
-                    link.addEventListener('click', () => {
-                        mainNav.classList.remove('open');
-                        menuToggle.setAttribute('aria-expanded', 'false');
-                    });
-                });
+                document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+                window.addEventListener('resize', () => { if (window.innerWidth > 1100) setMenu(false); });
             }
 
             // Copy email
@@ -133,7 +135,7 @@
 
             // Floating technology logos (files in images/tech/)
             const LOGO_CONFIG = {
-                files: ['azure', 'windows', 'gmail', 'cisco', 'vscode', 'power-apps', 'fortinet', 'wireshark', 'github.svg', 'cloud', 'power-automate'],
+                files: ['azure', 'windows', 'gmail', 'cisco', 'vscode.svg', 'power-apps', 'fortinet', 'wireshark', 'github.svg', 'cloud', 'power-automate'],
                 
                 opacity: 0.55,
                 size: 30, mobileSize: 20,
@@ -1116,7 +1118,7 @@
        ------------------------------------------------------------------ */
     const header = document.querySelector('.site-header');
     const mainNav = document.getElementById('mainNav');
-    const navLinks = mainNav ? Array.from(mainNav.querySelectorAll('a[href^="#"]')) : [];
+    const navLinks = mainNav ? Array.from(mainNav.querySelectorAll('a')) : [];
     let indicator = null;
 
     if (mainNav && navLinks.length) {
@@ -1127,7 +1129,7 @@
     }
 
     function moveIndicatorTo(link) {
-        if (!indicator || !link || window.innerWidth <= 860) return;
+        if (!indicator || !link || window.innerWidth <= 1100) return;
         const navRect = mainNav.getBoundingClientRect();
         const linkRect = link.getBoundingClientRect();
         indicator.style.width = `${linkRect.width}px`;
@@ -1135,24 +1137,10 @@
         indicator.classList.add('visible');
     }
 
-    const sections = navLinks
-        .map(a => document.querySelector(a.getAttribute('href')))
-        .filter(Boolean);
-
     function updateNavOnScroll() {
-        const y = window.scrollY;
-        if (header) header.classList.toggle('scrolled', y > 24);
-
-        let activeLink = navLinks[0];
-        const probe = y + 160;
-        for (const sec of sections) {
-            if (sec.offsetTop <= probe) {
-                const match = navLinks.find(a => a.getAttribute('href') === `#${sec.id}`);
-                if (match) activeLink = match;
-            }
-        }
-        navLinks.forEach(a => a.classList.toggle('active', a === activeLink));
-        if (activeLink) moveIndicatorTo(activeLink);
+        if (header) header.classList.toggle('scrolled', window.scrollY > 24);
+        const current = mainNav && mainNav.querySelector('a[aria-current]');
+        if (current) moveIndicatorTo(current);
     }
 
     navLinks.forEach(link => {
